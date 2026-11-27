@@ -113,3 +113,14 @@ Ejecuta el método main para verificar que:
 - ¿Garantiza este patrón la inmutabilidad del objeto `User`? ¿Por qué?
 
 ---
+
+## ✍️ Respuestas a las preguntas de análisis
+
+**¿Cómo mejora la legibilidad del código cliente el uso del patrón Builder?**
+Cada valor se asigna con un método que tiene nombre (`age(30)`, `phone(...)`), así que al leer la creación del objeto se sabe qué es cada dato. Con el constructor telescópico había que recordar el orden de los parámetros. Además, solo se escriben los opcionales que se necesitan.
+
+**¿Qué ventaja tiene hacer la clase `Builder` estática e interna?**
+Al ser interna puede acceder al constructor privado de `User`, así que la única forma de crear un `User` es por medio del `Builder`. Al ser estática no necesita una instancia de `User` para existir (se crea con `new User.Builder(...)`), y queda agrupada con la clase que construye.
+
+**¿Garantiza este patrón la inmutabilidad del objeto `User`? ¿Por qué?**
+Sí, en este caso: todos los campos de `User` son `private final`, solo tiene getters (no setters) y el constructor es privado. Una vez que `build()` crea el objeto, sus valores ya no pueden cambiar. (Si tuviera campos con objetos mutables, como listas, habría que copiarlos para mantener la inmutabilidad.)
